@@ -130,8 +130,7 @@ Write-Host "Output: $outDir"
 
 if ($Publish) {
     $publishRoot = Join-Path $root 'publish'
-    $publishDir = Join-Path $publishRoot "MvView_v$Version"
-    if (Test-Path $publishDir) { Remove-Item $publishDir -Recurse -Force }
+    $publishDir = $publishRoot
     New-Item -ItemType Directory -Path $publishDir -Force | Out-Null
 
     Copy-Item (Join-Path $outDir 'MvView.exe') $publishDir -Force
@@ -147,12 +146,7 @@ if ($Publish) {
     $publishImages = Join-Path $publishDir 'docs\images'
     New-Item -ItemType Directory -Path $publishImages -Force | Out-Null
     Copy-Item (Join-Path $root 'docs\images\MvView_Title.png') $publishImages -Force
-    Copy-Item (Join-Path $root 'docs\images\MvView03.png') $publishImages -Force
     Copy-Item $versionXmlPath $publishDir -Force
 
-    $stamp = Get-Date -Format 'yyyyMMdd_HHmmss'
-    $zipPath = Join-Path $publishRoot "MvView_v$Version`_$stamp.zip"
-    if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
-    Compress-Archive -Path (Join-Path $publishDir '*') -DestinationPath $zipPath -Force
-    Write-Host "Publish: $zipPath"
+    Write-Host "Publish: $(Join-Path $publishDir 'MvView.exe')"
 }

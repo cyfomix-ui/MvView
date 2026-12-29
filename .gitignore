@@ -6,6 +6,8 @@ bin/
 obj/
 runtime/
 publish/
+backup/
+_oldsource/
 .vs/
 *.obj
 *.pdb

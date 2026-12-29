@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <VersionInfo>
   <AppName>MvView</AppName>
   <ProductName>MvView</ProductName>
-  <Version>0.30</Version>
-  <DisplayVersion>v0.30</DisplayVersion>
-  <BuildDate>2026-07-25</BuildDate>
+  <Version>0.44</Version>
+  <DisplayVersion>v0.44</DisplayVersion>
+  <BuildDate>2026-12-29</BuildDate>
   <Description>Explorer and external application media hover preview</Description>
 </VersionInfo>
